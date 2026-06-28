@@ -1,0 +1,2 @@
+id,username,password_hash,role,created_at
+1,admin,scrypt:32768:8:1$Es0N5e7wnptKuM7H$e41687782267f588fad660bf2a24c6571b3a13ef235beaf983ca2f57f277a436b585f9731b8ca7611737d1cca781babd1b4ae5f6445a9d427110f7194fa2c89d,admin,2026-06-27 17:04:58

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Safety &amp; Gas Leak Alert — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body data-device="{{ default_device }}">
+  <header>
+    <h1>🛡️ Smart Safety &amp; Gas Leakage Alert</h1>
+    <div class="conn">
+      Device <strong id="device-id">{{ default_device }}</strong>
+      <span id="conn-dot" class="dot offline"></span>
+      <span id="conn-text">connecting…</span>
+      <span class="user-box">👤 {{ user }} · <a href="{{ url_for('logout') }}">Logout</a></span>
+    </div>
+  </header>
+
+  <!-- Navigation menu -->
+  <nav class="menu">
+    <button class="menu-item active" data-target="view-dashboard">Dashboard</button>
+    <button class="menu-item" data-target="view-history">History</button>
+    <button class="menu-item" data-target="view-insight">Insight</button>
+    <button class="menu-item" data-target="view-control">Control</button>
+    <button class="menu-item" data-target="view-settings">Settings</button>
+  </nav>
+
+  <!-- Big safety status banner -->
+  <!-- ===== Dashboard view ===== -->
+  <div id="view-dashboard" class="view active">
+    <section id="status-banner" class="banner safe">
+      <span id="status-label">SAFE</span>
+      <small id="status-reco">Loading…</small>
+    </section>
+
+    <section class="cards">
+      <div class="card"><span class="card-label">Gas (MQ-2)</span><span id="v-gas" class="card-val">–</span></div>
+      <div class="card"><span class="card-label">Temperature</span><span id="v-temp" class="card-val">–</span><span class="unit">°C</span></div>
+      <div class="card"><span class="card-label">Humidity</span><span id="v-hum" class="card-val">–</span><span class="unit">%</span></div>
+      <div class="card"><span class="card-label">Motion (PIR)</span><span id="v-motion" class="card-val">–</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>Gas trend over time</h2>
+      <canvas id="trend-chart" height="120"></canvas>
+    </section>
+  </div>
+
+  <!-- ===== History view ===== -->
+  <div id="view-history" class="view">
+    <section class="panel wide">
+      <h2>Recent readings</h2>
+      <div class="table-wrap">
+        <table id="history">
+          <thead>
+            <tr><th>Time</th><th>Gas</th><th>Temp</th><th>Hum</th><th>Motion</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Insight view ===== -->
+  <div id="view-insight" class="view">
+    <section class="panel">
+      <h2>Insight &amp; analysis</h2>
+      <ul id="insight-list" class="insight">
+        <li>Loading…</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== Control view ===== -->
+  <div id="view-control" class="view">
+    <section class="panel">
+      <h2>Control</h2>
+      <div class="control-row">
+        <span>Alarm system</span>
+        <button id="arm-btn" class="btn">ARM</button>
+        <button id="disarm-btn" class="btn ghost">DISARM</button>
+      </div>
+      <p class="msg" id="alarm-state">Alarm: —</p>
+    </section>
+  </div>
+
+  <!-- ===== Settings view ===== -->
+  <div id="view-settings" class="view">
+    <section class="panel">
+      <h2>Settings</h2>
+      <form id="settings-form" class="settings">
+        <label>Gas danger threshold
+          <input type="number" id="set-gas" min="100" max="4095">
+        </label>
+        <label>Temperature limit (°C)
+          <input type="number" id="set-temp" step="0.5">
+        </label>
+        <label>Upload interval (s)
+          <input type="number" id="set-interval" min="2" max="300">
+        </label>
+        <button type="submit" class="btn">Save settings</button>
+        <span id="settings-msg" class="msg"></span>
+      </form>
+    </section>
+  </div>
+
+  <footer>ESP32 → WiFi → Flask → SQLite → Dashboard · polling every 5&nbsp;s</footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

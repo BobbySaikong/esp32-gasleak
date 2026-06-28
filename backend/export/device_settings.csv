@@ -1,0 +1,2 @@
+id,device_id,wifi_status,gas_threshold,temp_threshold,upload_interval,actuator_status,alarm_enabled,updated_at
+1,ESP32-GAS-01,connected,800,30.0,2,ON,1,2026-06-28 09:56:59

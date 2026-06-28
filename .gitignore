@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local DB (a seeded copy is submitted separately; don't track the live one)
+backend/iot.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Word lock/temp files
+~$*

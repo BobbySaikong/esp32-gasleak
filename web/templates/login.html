@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Smart Safety & Gas Leak Alert</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+  <form class="login-card" method="POST" action="{{ url_for('login') }}">
+    <h1>🛡️ Gas Safety</h1>
+    <p class="login-sub">Smart Safety &amp; Gas Leakage Alert System</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="login-error">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <label>Username
+      <input type="text" name="username" autocomplete="username" required autofocus>
+    </label>
+    <label>Password
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit" class="btn">Log in</button>
+
+    <p class="login-hint">Default account: <strong>admin</strong> / <strong>admin123</strong></p>
+  </form>
+</body>
+</html>
